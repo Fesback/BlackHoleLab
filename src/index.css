@@ -1,0 +1,105 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Inter Variable", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-obs-bg: #090E17;
+  --color-obs-surface: #101827;
+  --color-obs-elevated: #151F2E;
+  --color-obs-border: #273344;
+  --color-obs-text: #F0EEE9;
+  --color-obs-secondary: #A6AFBC;
+  --color-obs-muted: #758194;
+  --color-obs-cyan: #76C9C5;
+  --color-obs-amber: #D5A36C;
+  --color-obs-blue: #829FCB;
+  --color-obs-violet: #A39ACB;
+}
+
+@layer base {
+  html {
+    background-color: #090E17;
+    color: #F0EEE9;
+    font-family: "Inter Variable", system-ui, -apple-system, sans-serif;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, .font-editorial {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-weight: 400;
+  }
+
+  :focus-visible {
+    outline: 1px solid #76C9C5;
+    outline-offset: 2px;
+  }
+}
+
+/* Custom precision range input styling (touch-accessible on mobile) */
+input[type="range"].obs-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 2px;
+  background: #273344;
+  border-radius: 1px;
+  outline: none;
+  cursor: pointer;
+  margin: 8px 0;
+}
+
+input[type="range"].obs-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 2px;
+  background: #F0EEE9;
+  border: 1px solid #090E17;
+  transition: background-color 150ms cubic-bezier(0.16, 1, 0.3, 1), transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+input[type="range"].obs-slider::-webkit-slider-thumb:hover {
+  background: #D5A36C;
+  transform: scale(1.1);
+}
+
+input[type="range"].obs-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 2px;
+  background: #F0EEE9;
+  border: 1px solid #090E17;
+  transition: background-color 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+input[type="range"].obs-slider::-moz-range-thumb:hover {
+  background: #D5A36C;
+}
+
+@media (pointer: coarse) {
+  input[type="range"].obs-slider::-webkit-slider-thumb {
+    width: 20px;
+    height: 20px;
+  }
+  input[type="range"].obs-slider::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

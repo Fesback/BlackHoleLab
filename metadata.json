@@ -1,0 +1,6 @@
+{
+  "name": "Meridian Observatory",
+  "description": "Journal of Relativistic Astrophysics and Horizon-Scale Interferometry — Monograph No. 01 on Kerr Accretion Disk Dynamics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
